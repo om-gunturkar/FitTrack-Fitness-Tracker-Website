@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/600.css";
+
+:root {
+  --page: #eff1f6;
+  --card: #ffffff;
+  --soft: #e5e8f1;
+  --ink: #151827;
+  --muted: #545a72;
+  --line: #d5d9e6;
+  --control: #858ba3;
+  --accent: #2b3fb5;
+  --accent-strong: #1f2f8f;
+  --accent-soft: #dfe4fa;
+  --on-accent: #ffffff;
+  --good: #256b3c;
+  --warn: #8a4600;
+  --danger: #a8261d;
+  --danger-soft: #fbe2df;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --page: #0f111a;
+  --card: #191c29;
+  --soft: #242839;
+  --ink: #eceef7;
+  --muted: #a6acc4;
+  --line: #2e3347;
+  --control: #6e7590;
+  --accent: #a3b0ff;
+  --accent-strong: #c0c9ff;
+  --accent-soft: #29305a;
+  --on-accent: #12162b;
+  --good: #7fd29b;
+  --warn: #f3b866;
+  --danger: #f49a91;
+  --danger-soft: #45211e;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', sans-serif;
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-md border border-control font-semibold transition-colors hover:bg-soft disabled:opacity-60;
+  }
+
+  .btn-main {
+    @apply bg-accent border-accent text-on-accent hover:bg-accent-strong;
+  }
+
+  .btn-danger {
+    @apply border-danger text-danger hover:bg-danger-soft;
+  }
+
+  .icon-btn {
+    @apply w-11 h-11 shrink-0 grid place-items-center rounded-md text-muted hover:bg-soft hover:text-ink;
+  }
+
+  .input {
+    @apply w-full min-w-0 min-h-11 px-3 py-2 rounded-md border border-control bg-card text-base placeholder:text-muted;
+  }
+
+  .card {
+    @apply bg-card border border-line rounded-lg;
+  }
+}
+
+input[type='date'] {
+  appearance: none;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  box-shadow: 0 0 0 1000px var(--card) inset;
+}
